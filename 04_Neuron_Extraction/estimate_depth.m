@@ -1,0 +1,114 @@
+function out = estimate_depth(views,masks,F,cal)
+z=-250:2.5:250;
+x=cal.xz(1,:)'*z+cal.xz(2,:)';
+y=cal.xy(1,:)'.*x+cal.xy(2,:)';
+dx=x-x(1,:); dy=y-y(1,:);
+n=numel(masks);
+r=zeros(n,3,numel(z));
+depth=zeros(n,1); peak=zeros(n,1);
+circularity=zeros(n,1); solidity=zeros(n,1);
+yx=cell(n,1); xy512=cell(n,1);
+
+for i=1:n
+    f=double(F(i,:))';
+    [base,score,center]=refine_mask(views{1},masks{i},f);
+    ref=unit(movmean(f,4));
+    [r0,z0]=search(views,base,center,ref,dy,dx,z);
+    mask=base; curve=r0; zi=z0;
+
+    % Keep the original depth if both boundary adjustments move it by >5 um.
+    for limits=[.08 .05; .90 .80]
+        trial=round_footprint(base,score,limits(1),limits(2));
+        if isequal(base,trial), break; end
+        [rt,zt]=search(views,trial,center,ref,dy,dx,z);
+        if abs(zt-z0)<=5
+            mask=trial; curve=rt; zi=zt;
+            break
+        end
+    end
+    r(i,:,:)=curve;
+    depth(i)=zi;
+    peak(i)=max(sum(curve,1),[],'omitnan');
+    [circularity(i),solidity(i)]=shape(mask);
+    [row,col]=find(mask);
+    yx{i}=[row-45,col-46]+center;
+    xy512{i}=round(yx{i}(:,[2 1]));  % Pixel indices on the cropped grid.
+    if mod(i,50)==0, fprintf('Scored %d / %d\n',i,n); end
+end
+keep=peak>=2 & ~(circularity<.40 & solidity<.75);
+out.keep=keep;
+out.all_scores=peak;
+out.z_grid_um=z;
+out.depth_um=depth(keep);
+out.peak_score=peak(keep);
+out.per_view_r=r(keep,:,:);
+out.masks_yx_dve=yx(keep);
+out.masks_xy512=xy512(keep);
+out.circularity=circularity(keep);
+out.solidity=solidity(keep);
+end
+
+function [mask,score,center]=refine_mask(view,a,f)
+[~,t]=max(movmean(f,4));
+mass=double(view(t,a(:,1)+1+512*a(:,2)));
+center=mass*a/sum(mass);
+p=floor(center+.5);
+[Y,X]=ndgrid(-44:44,-45:45);
+row=Y+p(1); col=X+p(2);
+valid=find(row>=0 & row<512 & col>=0 & col<512);
+idx=row(valid)+1+512*col(valid);
+u=unit(f);
+score=zeros(size(Y));
+for k=1:512:numel(idx)
+    ii=k:min(k+511,numel(idx));
+    raw=double(view(:,idx(ii)));
+    corr=u'*unit(movmean(raw,4,1));
+    score(valid(ii))=max(0,corr).*max(0,raw(t,:));
+end
+score=score.*min(2.71828*exp(-(Y.^2+X.^2)/81),1);
+top=maxk(score(:),min(200,round(.75*size(a,1))));
+cc=bwconncomp(score>=top(end) & score>0,4);
+[~,largest]=max(cellfun(@numel,cc.PixelIdxList));
+mask=false(size(score));
+mask(cc.PixelIdxList{largest})=true;
+end
+
+function [r,zBest]=search(views,mask,center,ref,dy,dx,z)
+[y,x]=find(mask);
+offset=(y-45)+512*(x-46);
+r=nan(3,numel(z));
+for v=2:4
+    pos=floor(center+[dy(v,:)' dx(v,:)']+.5);
+    % Score only depths for which the full shifted mask fits in each view.
+    inside=pos(:,1)+min(y)-45>=0 & pos(:,1)+max(y)-45<512 & ...
+           pos(:,2)+min(x)-46>=0 & pos(:,2)+max(x)-46<512;
+    [start,~,index]=unique(pos(inside,1)+1+512*pos(inside,2));
+    signals=zeros(numel(ref),numel(start));
+    data=views{v};
+    for j=1:numel(start)
+        signals(:,j)=mean(data(:,start(j)+offset),2);
+    end
+    c=ref'*unit(movmean(signals,4,1));
+    r(v-1,inside)=c(index);
+end
+curve=sum(r,1);
+zBest=mean(z(curve==max(curve,[],'omitnan')));
+end
+
+function u=unit(a)
+u=a-mean(a,1);
+u=u./max(sqrt(sum(u.^2,1)),1e-12);
+end
+
+function [c,s]=shape(mask)
+% Four-direction Crofton perimeter and the area of the convex pixel hull.
+K=[1/sqrt(2) 1 1/sqrt(2);1 0 1;1/sqrt(2) 1 1/sqrt(2)];
+touch=conv2(double(mask),K,'same');
+perimeter=pi/8*sum(sum(K(:))-touch(mask));
+c=4*pi*nnz(mask)/perimeter^2;
+[y,x]=find(mask);
+xx=x+[-.5 .5 0 0]; yy=y+[0 0 -.5 .5];
+h=convhull(xx(:),yy(:));
+[X,Y]=meshgrid(min(x):max(x),min(y):max(y));
+s=nnz(mask)/nnz(inpolygon(X,Y,xx(h),yy(h)));
+end

@@ -1,0 +1,33 @@
+function cfg = acquisition_config(outputDir,backgroundFile)
+%ACQUISITION_CONFIG Historical setup values; settling delay requires measurement.
+root=fileparts(fileparts(mfilename('fullpath')));
+cfg.output_dir=outputDir;
+cfg.background_file=backgroundFile;
+cfg.voltage_file=fullfile(root,'data','Fish','voltage_calibration.mat');
+cfg.cycles=1001;
+cfg.hardware.enabled=false;
+cfg.hardware.adapter='tisimaq_r2013_64';
+cfg.hardware.device_id=1;
+cfg.hardware.format='Y800 (720x540)';
+cfg.hardware.exposure=0.006;
+cfg.hardware.infrared_frame_rate=100;
+cfg.hardware.gain=30;
+cfg.hardware.daq_device='Dev2';
+cfg.hardware.y_channel='ao1';
+cfg.hardware.x_channel='ao0';
+cfg.hardware.camera_channel='port0/line1';
+cfg.hardware.laser_channel='port0/line0';
+cfg.hardware.neutral_yx=[0.458 -0.276];
+cfg.hardware.settle_s=NaN;
+cfg.hardware.trigger_hold_s=0.012;
+cfg.hardware.cycle_pause_s=0.003;
+cfg.hardware.voltage_limits=[-1 1];
+cfg.tracking.threshold=5;
+cfg.tracking.roi_rows=210:330;
+cfg.tracking.roi_columns=90:640;
+cfg.tracking.head_offset_px=20;
+cfg.tracking.centroid_mode='geometric';
+cfg.tracking.heading_positive_x=true;
+cfg.tracking.update_distance_squared=200;
+cfg.tracking.voltage_offset_yx=[-0.025 0.031];
+end
