@@ -5,15 +5,17 @@ y=cal.xy(1,:)'.*x+cal.xy(2,:)';
 dx=x-x(1,:); dy=y-y(1,:);
 n=numel(masks);
 r=zeros(n,3,numel(z));
-depth=zeros(n,1); peak=zeros(n,1);
+depth=nan(n,1); peak=nan(n,1);
 circularity=zeros(n,1); solidity=zeros(n,1);
 yx=cell(n,1); xy512=cell(n,1);
 
 for i=1:n
     f=double(F(i,:))';
     [base,score,center]=refine_mask(views{1},masks{i},f);
+    if ~any(base(:)), continue; end
     ref=unit(movmean(f,4));
     [r0,z0]=search(views,base,center,ref,dy,dx,z);
+    if ~isfinite(z0), continue; end
     mask=base; curve=r0; zi=z0;
 
     % Keep the original depth if both boundary adjustments move it by >5 um.
@@ -51,6 +53,9 @@ end
 function [mask,score,center]=refine_mask(view,a,f)
 [~,t]=max(movmean(f,4));
 mass=double(view(t,a(:,1)+1+512*a(:,2)));
+if sum(mass)==0
+    mask=[]; score=[]; center=[]; return
+end
 center=mass*a/sum(mass);
 p=floor(center+.5);
 [Y,X]=ndgrid(-44:44,-45:45);
@@ -70,7 +75,7 @@ top=maxk(score(:),min(200,round(.75*size(a,1))));
 cc=bwconncomp(score>=top(end) & score>0,4);
 [~,largest]=max(cellfun(@numel,cc.PixelIdxList));
 mask=false(size(score));
-mask(cc.PixelIdxList{largest})=true;
+if ~isempty(largest), mask(cc.PixelIdxList{largest})=true; end
 end
 
 function [r,zBest]=search(views,mask,center,ref,dy,dx,z)
@@ -82,6 +87,7 @@ for v=2:4
     % Score only depths for which the full shifted mask fits in each view.
     inside=pos(:,1)+min(y)-45>=0 & pos(:,1)+max(y)-45<512 & ...
            pos(:,2)+min(x)-46>=0 & pos(:,2)+max(x)-46<512;
+    if ~any(inside), continue; end
     [start,~,index]=unique(pos(inside,1)+1+512*pos(inside,2));
     signals=zeros(numel(ref),numel(start));
     data=views{v};

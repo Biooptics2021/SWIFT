@@ -1,8 +1,8 @@
 function volumes = demo_RAW(useGPU)
 % Archived camera example. Keep the two 41-plane PSFs paired with this RAW.
 if nargin<1, useGPU=exist('canUseGPU','file')~=0 && canUseGPU; end
-root=fileparts(fileparts(mfilename('fullpath')));
-addpath(fullfile(root,'02_PWA'));
+root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
+addpath(fullfile(root,'a_PWA'));
 folder=fullfile(root,'data','RL');
 load(fullfile(folder,'calibration.mat'),'calibration');
 raw=swiftrecon.read_raw(fullfile(folder,'image.9.raw'),[5120 4000],'uint8');

@@ -10,6 +10,6 @@ cfg.excluded_reference_xy=zeros(0,2);
 cfg.surface_type='poly11';
 cfg.robust='Bisquare';
 cfg.warp_convention='dy_dx_sequential';
-cfg.save_maps=false;
+cfg.save_maps=true;
 cfg.save_corrected=true;
 end

@@ -1,45 +1,22 @@
 # SWIFT
 
-*Scanning wide-field tomography for high-speed, mesoscale-volumetric imaging of biodynamics in vivo*
+*Target-adaptive, high-speed, mesoscale volumetric imaging of biodynamics in vivo with scanning wide-field tomography*
 
-Jiazhen Zhai, Xinyue Chen, Yixin Chen, Chi Liu, Junhao Deng, Hao Tang, Weisheng Zhang, Junhao Liang, Chenshuang Zhang, Liangcai Cao, Peifu Tang, Licheng Zhang, Yu Mu, Junle Qu, and Lingjie Kong
+Jiazhen Zhai<sup>†</sup>, Xicheng Ma<sup>†</sup>, Xinyue Chen, Yixin Chen, Weisheng Zhang, Junhao Deng, Hao Tang, Chi Liu, Junhao Liang, Jingyi Xu, Chenshuang Zhang, Liangcai Cao, Peifu Tang, Yu Mu, Licheng Zhang, Junle Qu<sup>*</sup> and Lingjie Kong<sup>*</sup>
 
-MATLAB code for SWIFT calibration, 3D reconstruction and neuronal depth estimation.
+<sup>†</sup> These authors contributed equally.<br>
+<sup>*</sup> Correspondence to Junle Qu (jlqu@szu.edu.cn) or Lingjie Kong (konglj@tsinghua.edu.cn, lead contact).
 
-## Reconstruct a frame
+## MATLAB examples
 
-The example data are separate. Place the seven views in `data/RL/views.mat` and the measured PSF in `data/psf_BFOV.mat`. Open the repository folder in MATLAB and run
+Open the repository folder in MATLAB and run `swift_setup`. The [demo guide](DEMO_GUIDE.md) lists the inputs, commands and expected results for each example.
 
-```matlab
-addpath('01_PSF','02_PWA','03_3D_Reconstruction', ...
-        '04_Neuron_Extraction','05_Zebrafish_Tracking')
-v = demo_RL(false);                % CPU, one volume per focal group
-imagesc(max(v{1},[],3))
-axis image off
-colormap gray
-```
+| Folder | Example | Entry point |
+| --- | --- | --- |
+| [a_PWA](a_PWA) | Generate and apply alignment maps from bead images | `demo_PWA` |
+| [b_DVE](b_DVE) | Estimate neuronal depths from four synchronized views | `demo_DVE` |
+| [c_PSF](c_PSF) | Compute point spread functions and reconstruct a volume | `demo_PSF`, `demo_RL(false)` |
+| [d_Zebrafish](d_Zebrafish) | Replay tracking, register volumes and extract regional fluorescence | `replay_tracking`, `demo_tracking` |
+| [e_Mouse_cortex](e_Mouse_cortex) | Compare cortical ROI and background signals and examine scattering | `demo_cortex`, `demo_scattering` |
 
-The calibration scripts use `data/PSF/` (`measured_demo.mat`, `simulation_demo.mat`) and `data/PWA/` (`bead_demo.mat`, `scan_demo.mat`, `PWA.mat`).
-
-## FOV8 depth estimation
-
-DVE uses the same measured PSF. Place the following files in `data/FOV8/` and run the demo.
-
-- `view_0.tif` and `Fall.mat` (Suite2p ROIs, traces and illumination maps)
-- `view_11.mat`, `view_12.mat` and `view_13.mat` (side views)
-
-```matlab
-r = demo_DVE;
-```
-
-The four views share a 512 × 512 grid (256 × 256 native pixels, 1,070 frames at 10 Hz).
-DVE uses the supplied Suite2p traces and skips depths where a shifted mask crosses the crop boundary.
-The result is saved in `results/FOV8/DVE.mat`. Extracting new ROIs also requires Suite2p 0.10.3 and the `settings.npy` and `input.npy` files.
-
-## Requirements
-
-Tested on Windows with MATLAB R2024b and Image Processing Toolbox.
-PWA fitting needs Curve Fitting Toolbox. GPU reconstruction needs Parallel Computing Toolbox.
-The camera RAW and zebrafish examples require separate recordings.
-
-The objective field calculation follows Prevedel et al., *Simultaneous whole-animal 3D-imaging of neuronal activity using light-field microscopy*.
+Tested with MATLAB R2024b on Windows. The offline examples require no acquisition hardware.
