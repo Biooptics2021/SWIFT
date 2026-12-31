@@ -1,4 +1,6 @@
 function out = estimate_depth(views,masks,F,cal)
+% Refine each mask on the reference view and score its predicted side-view shifts.
+% The depth score sums three trace correlations. Out-of-frame shifts are NaN.
 z=-250:2.5:250;
 x=cal.xz(1,:)'*z+cal.xz(2,:)';
 y=cal.xy(1,:)'.*x+cal.xy(2,:)';

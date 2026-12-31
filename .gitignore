@@ -1,7 +1,8 @@
 /results/
 *.asv
 *.m~
-/data/FOV8/
+/data/FOV8/*.mat
+/data/FOV8/*.tif
 /data/Fish/
 /data/RL/image.9.raw
 /data/RL/calibration.mat

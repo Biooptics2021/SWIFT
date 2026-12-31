@@ -1,5 +1,6 @@
 function result = demo_tracking()
-% Register reconstructed volumes and measure fluorescence in atlas regions.
+% Align frames 7, 17 and 27 and extract fluorescence from 194 atlas regions.
+% Use replay_tracking for the separate infrared tracking example.
 root=fileparts(fileparts(mfilename('fullpath')));
 folder=fullfile(root,'data','Fish');
 cfg=fish_config();

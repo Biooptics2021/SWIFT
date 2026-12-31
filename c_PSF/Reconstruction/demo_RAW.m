@@ -1,5 +1,6 @@
 function volumes = demo_RAW(useGPU)
-% Archived camera example. Keep the two 41-plane PSFs paired with this RAW.
+% Segment and correct one camera frame, then reconstruct both focal groups.
+% This recording uses its own 41-plane PSFs in data/RL.
 if nargin<1, useGPU=exist('canUseGPU','file')~=0 && canUseGPU; end
 root=fileparts(fileparts(fileparts(mfilename('fullpath'))));
 addpath(fullfile(root,'a_PWA'));

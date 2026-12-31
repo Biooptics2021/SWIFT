@@ -1,5 +1,6 @@
 function result = demo_PWA()
-% Fit one field from segmented bead images and apply the fitted surfaces.
+% Fit the six side-view displacements from bead images and correct one field.
+% The returned maps contain the source X and Y pixel coordinates for each view.
 cfg=pwa_config();
 result=calibrate_pwa(cfg);
 if nargout==0

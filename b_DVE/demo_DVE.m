@@ -1,5 +1,6 @@
 function result = demo_DVE(fallFile)
-% FOV 8, group 1. Run with the supplied Suite2p output or a new Fall.mat.
+% Estimate FOV8 group 1 depths from the four cropped movies and Suite2p ROIs.
+% Pass a new Fall.mat to repeat the search with another extraction of this TIFF.
 root=fileparts(fileparts(mfilename('fullpath')));
 folder=fullfile(root,'data','FOV8');
 if ~isfile(fullfile(folder,'view_11.mat'))

@@ -1,5 +1,6 @@
 function volumes = demo_RL(useGPU,solver)
-% Seven native-grid views from frame 10 of the BFOV data example.
+% Reconstruct frame 10 from seven views using the measured field 5 PSFs.
+% demo_RL(false) runs on the CPU and returns one Y-by-X-by-Z volume per group.
 if nargin<1, useGPU=exist('canUseGPU','file')~=0 && canUseGPU; end
 if nargin<2, solver=@swiftrecon.rl_reconstruct; end
 root=fileparts(fileparts(fileparts(mfilename('fullpath'))));

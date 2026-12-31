@@ -2,13 +2,25 @@
 
 ## Before you start
 
-Open the directory containing `swift_setup.m` in MATLAB. Place the input files under its `data` folder. Keep the folder names and the capitalization shown below. Each archive uses paths relative to the repository root. Extract the archives into the same folder so that, for example, `data/FOV8/Fall.mat` sits two levels below `swift_setup.m`.
+Download the [SWIFT code](https://github.com/Biooptics2021/SWIFT/archive/refs/heads/main.zip) and unzip it. Open the directory containing `swift_setup.m` in MATLAB. Run this command once per session.
 
 ```matlab
 swift_setup
 ```
 
 The examples were tested on Windows with MATLAB R2024b and Image Processing Toolbox. Surface fitting in **a** also uses Curve Fitting Toolbox. GPU reconstruction in **c** uses Parallel Computing Toolbox and a compatible GPU. Use `false` in the reconstruction calls to run on the CPU. The image volumes and four movies each require several GB of free memory during processing. Run one example at a time.
+
+### Choose your data
+
+The repository includes the inputs for bead alignment, PSF computation, both reconstruction algorithms, source volume rendering and the scattering model. Only the following examples need extra files.
+
+| Example | Download | Check after extraction |
+| --- | --- | --- |
+| FOV8 depth and cortical traces | [View 0 and ROIs](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/FOV8_view_0.zip), [view 11](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/FOV8_view_11.zip), [view 12](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/FOV8_view_12.zip), [view 13](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/FOV8_view_13.zip) | All four movies and `Fall.mat` are in `data/FOV8/`. |
+| Zebrafish tracking and registration | [Zebrafish](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/SWIFT_zebrafish.zip) | `data/Fish/tracking.mat` and the three TIFF stacks are present. |
+| Reconstruction from one RAW frame | [Camera frame and calibration](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data/SWIFT_camera.zip) | `data/RL/image.9.raw` is next to `views.mat`. |
+
+Extract the contents of each selected ZIP **into the directory containing `swift_setup.m`**. Merge the `data` folders. Do not put an extra folder named after the ZIP between the repository root and `data`.
 
 ### Input files
 

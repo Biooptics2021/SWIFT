@@ -1,4 +1,5 @@
 function cfg = fish_config()
+% Set the orientation slices, crop and landmark transform for the demo fish.
 cfg.alignment.projection_slices = 25:45;
 cfg.alignment.orientation_std_factor = 0.3;
 cfg.alignment.center_threshold = [2 2];

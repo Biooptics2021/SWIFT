@@ -1,5 +1,6 @@
 function r = replay_tracking()
-% Replay the recorded IR stream offline, without a camera or DAQ.
+% Replay 100 infrared frames and compare targets and voltages with logged commands.
+% No hardware is opened. Positions are [X Y] pixels and outputs are [Y X] volts.
 root=fileparts(fileparts(mfilename('fullpath')));
 cfg=acquisition_config('','');
 s=load(fullfile(root,'data','Fish','tracking.mat'));

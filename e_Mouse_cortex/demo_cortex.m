@@ -1,5 +1,6 @@
 function out = demo_cortex(r)
-% Compare the matched side-view signals with neighboring annuli in FOV8.
+% Compare FOV8 side-view mask traces with neighboring annuli at the DVE peak.
+% With no input, load the saved result or run demo_DVE if it is missing.
 root=fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(root,'b_DVE'))
 if nargin==0

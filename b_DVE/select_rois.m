@@ -1,4 +1,6 @@
 function [ids,masks] = select_rois(s)
+% Select Suite2p rows by cell probability, footprint shape and mean fluorescence.
+% Row IDs are one-based. Mask coordinates retain Suite2p's zero-based [Y X] order.
 cfg.area_range=[70 800];
 cfg.min_circularity=0.2;
 cfg.min_solidity=0.2;

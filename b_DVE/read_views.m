@@ -1,5 +1,6 @@
 function views = read_views(folder)
-% All views share the 512 x 512 Suite2p crop. Store time along rows.
+% Apply the cropped illumination maps to views 0, 11, 12 and 13.
+% Each output matrix is time by pixel, in MATLAB column order on the 512 grid.
 labels=[0 11 12 13];
 load(fullfile(folder,'Fall.mat'),'flat');
 views=cell(1,4);

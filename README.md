@@ -9,7 +9,7 @@ Jiazhen Zhai<sup>†</sup>, Xicheng Ma<sup>†</sup>, Xinyue Chen, Yixin Chen, W
 
 ## MATLAB examples
 
-Open the repository folder in MATLAB and run `swift_setup`. The [demo guide](DEMO_GUIDE.md) lists the inputs, commands and expected results for each example.
+Open the repository folder in MATLAB and run `swift_setup`. The calibration and basic reconstruction examples are included. For FOV8, zebrafish or camera RAW data, download the corresponding [demo archives](https://github.com/Biooptics2021/SWIFT/releases/tag/demo-data) and extract them into the repository folder. The [demo guide](DEMO_GUIDE.md) lists the commands and expected results.
 
 | Folder | Example | Entry point |
 | --- | --- | --- |

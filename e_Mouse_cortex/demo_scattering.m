@@ -1,5 +1,6 @@
 function s = demo_scattering(frame)
-% Matched projections with the measured PSF, with and without tissue terms.
+% Project the same fluorescent volume with and without attenuation and a halo.
+% Compare the seven views using both full-image and interior RMS contrast.
 if nargin==0, frame=10; end
 root=fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(root,'b_DVE'),fullfile(root,'c_PSF'))
