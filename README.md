@@ -9,14 +9,16 @@ Jiazhen Zhai<sup>†</sup>, Xicheng Ma<sup>†</sup>, Xinyue Chen, Yixin Chen, W
 
 ## MATLAB examples
 
-Open the repository folder in MATLAB and run `swift_setup`. The calibration and basic reconstruction examples are included. For FOV8, zebrafish or camera RAW data, download the corresponding [demo archives](https://github.com/Biooptics2021/SWIFT/releases/tag/demo-data) and extract them into the repository folder. The [demo guide](DEMO_GUIDE.md) lists the commands and expected results.
+From the SWIFT folder, run `swift_setup` once in MATLAB. Start with `demo_PWA` to check the installation. See the [demo guide](DEMO_GUIDE.md) for inputs, steps and expected results.
 
-| Folder | Example | Entry point |
+| Example | Run | Extra data |
 | --- | --- | --- |
-| [a_PWA](a_PWA) | Generate and apply alignment maps from bead images | `demo_PWA` |
-| [b_DVE](b_DVE) | Estimate neuronal depths from four synchronized views | `demo_DVE` |
-| [c_PSF](c_PSF) | Compute point spread functions and reconstruct a volume | `demo_PSF`, `demo_RL(false)` |
-| [d_Zebrafish](d_Zebrafish) | Replay tracking, register volumes and extract regional fluorescence | `replay_tracking`, `demo_tracking` |
-| [e_Mouse_cortex](e_Mouse_cortex) | Compare cortical ROI and background signals and examine scattering | `demo_cortex`, `demo_scattering` |
+| [a. View alignment](a_PWA) | `demo_PWA` or `run_scan_demo` | Included |
+| [b. Depth localization](b_DVE) | `demo_DVE` | [sub-VoV8.mat](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/sub-VoV8.mat) |
+| [c. Bead and optical PSFs](c_PSF) | `demo_PSF` | Included |
+| [c. Reconstruction](c_PSF/Reconstruction) | `demo_RL(false)` or `demo_RAW(false)` | [Simulated views](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/SWIFT_simulation.zip) or [camera frame](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/SWIFT_camera.zip) |
+| [d. Freely swimming zebrafish](d_Zebrafish) | `replay_tracking` and `demo_tracking` | [Zebrafish](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/SWIFT_zebrafish.zip) |
+| [e. Mouse cortex](e_Mouse_cortex) | `demo_examples` or `demo_cortex` | Included examples or [sub-VoV8.mat](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/sub-VoV8.mat) |
+| [e. Scattering](e_Mouse_cortex) | `demo_scattering` | [Simulation](https://github.com/Biooptics2021/SWIFT/releases/download/demo-data-v2/SWIFT_simulation.zip) |
 
-Tested with MATLAB R2024b on Windows. The offline examples require no acquisition hardware.
+Save the MAT file directly in `data/`. Extract each ZIP in the SWIFT folder and merge the `data` folders. Tested on Windows with MATLAB R2024b. Offline examples require no acquisition hardware.

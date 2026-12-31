@@ -3,7 +3,7 @@ function s = demo_scattering(frame)
 % Compare the seven views using both full-image and interior RMS contrast.
 if nargin==0, frame=10; end
 root=fileparts(fileparts(mfilename('fullpath')));
-addpath(fullfile(root,'b_DVE'),fullfile(root,'c_PSF'))
+addpath(fullfile(root,'c_PSF'))
 source=single(simulate_volume(frame))/65535;
 file=fullfile(root,'data','psf_BFOV.mat');
 g1=swiftpsf.load_bfov(file,5,1);

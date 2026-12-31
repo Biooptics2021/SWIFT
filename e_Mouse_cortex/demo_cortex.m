@@ -1,10 +1,10 @@
 function out = demo_cortex(r)
-% Compare FOV8 side-view mask traces with neighboring annuli at the DVE peak.
+% Compare sub-VoV8 side-view mask traces with neighboring annuli at the DVE peak.
 % With no input, load the saved result or run demo_DVE if it is missing.
 root=fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(root,'b_DVE'))
 if nargin==0
-    file=fullfile(root,'results','FOV8','DVE.mat');
+    file=fullfile(root,'results','sub-VoV8','DVE.mat');
     if isfile(file), r=load(file); else, r=demo_DVE; end
 end
 p=load(fullfile(root,'data','psf_BFOV.mat'),'coef_psf_xz1','coef_psf_xy1');
@@ -12,7 +12,7 @@ xz=p.coef_psf_xz1(:,:,8); xy=p.coef_psf_xy1(:,:,8);
 x=xz(1,:)'*r.z_grid_um+xz(2,:)';
 y=xy(1,:)'.*x+xy(2,:)';
 dx=x-x(1,:); dy=y-y(1,:);
-views=read_views(fullfile(root,'data','FOV8'));
+views=read_views(fullfile(root,'data','sub-VoV8.mat'));
 [xx,yy]=meshgrid(-24:24);
 ann=xx.^2+yy.^2>=16^2 & xx.^2+yy.^2<=24^2;
 ring=[yy(ann),xx(ann)];

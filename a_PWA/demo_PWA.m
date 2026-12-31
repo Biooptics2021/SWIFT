@@ -1,7 +1,8 @@
-function result = demo_PWA()
+function result = demo_PWA(beadFile)
 % Fit the six side-view displacements from bead images and correct one field.
 % The returned maps contain the source X and Y pixel coordinates for each view.
 cfg=pwa_config();
+if nargin, cfg.input_file=beadFile; end
 result=calibrate_pwa(cfg);
 if nargout==0
     load(cfg.input_file,'bead_views');
@@ -15,4 +16,20 @@ for view=1:6
     fprintf('View %d: %d matches, RMS residual (y,x) = (%.3f, %.3f) px\n',...
         view+1,dy.n,dy.rmse,dx.rmse);
 end
+end
+
+function cfg = pwa_config()
+%PWA_CONFIG Settings for already segmented SWIFT bead images.
+root=fileparts(fileparts(mfilename('fullpath')));
+cfg.input_file=fullfile(root,'data','PWA','bead_demo.mat');
+cfg.output_file=fullfile(root,'results','PWA','bead_calibration.mat');
+cfg.threshold=50;
+cfg.reference_area=[5 100];
+cfg.match_radius=15;
+cfg.excluded_reference_xy=zeros(0,2);
+cfg.surface_type='poly11';
+cfg.robust='Bisquare';
+cfg.warp_convention='dy_dx_sequential';
+cfg.save_maps=true;
+cfg.save_corrected=true;
 end

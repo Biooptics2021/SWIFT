@@ -11,12 +11,12 @@ r.voltage_yx=nan(n,2);
 r.valid=false(n,1);
 held=[NaN NaN];
 for k=1:n
-    p=swifttrack.acquisition.locate_target(s.frames(:,:,k),s.background,cfg.tracking);
+    p=locate_target(s.frames(:,:,k),s.background,cfg.tracking);
     if ~p.valid, continue; end
     if any(isnan(held)) || sum((p.body_xy-held).^2)>cfg.tracking.update_distance_squared
         held=p.body_xy;
         target=p.target_xy;
-        voltage=swifttrack.acquisition.position_to_voltage(target,lookup,cfg);
+        voltage=position_to_voltage(target,lookup,cfg);
     end
     r.target_xy(k,:)=target;
     r.voltage_yx(k,:)=voltage;

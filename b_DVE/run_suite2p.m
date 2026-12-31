@@ -1,7 +1,7 @@
 function fallFile = run_suite2p(python)
-% Optional FOV8 extraction. Supply the Python executable for Suite2p 0.10.3.
+% Optional sub-VoV8 extraction. Supply the Python executable for Suite2p 0.10.3.
 root=fileparts(fileparts(mfilename('fullpath')));
-out=fullfile(root,'results','FOV8','extraction');
+out=fullfile(root,'results','sub-VoV8','extraction');
 if ~isfolder(out), mkdir(out); end
 % On Windows, use the libraries of the selected conda environment.
 prefix='';
@@ -31,7 +31,22 @@ fid=fopen(reader,'w','n','UTF-8');
 fprintf(fid,'%s',strrep(src,key,strrep(key,'500','1070')));
 fclose(fid);
 setenv('PYTHONPATH',[tmp pathsep oldPath]);
-cd(fullfile(root,'data','FOV8'));
+% Suite2p reads the reference as TIFF. Keep this copy in the temporary folder.
+source=matfile(fullfile(root,'data','sub-VoV8.mat'));
+movie=source.movies(:,:,:,1);
+tif=Tiff(fullfile(tmp,'view_0.tif'),'w');
+tags=struct('ImageLength',512,'ImageWidth',512,'BitsPerSample',16, ...
+    'SamplesPerPixel',1,'RowsPerStrip',512,'PlanarConfiguration',1, ...
+    'Photometric',Tiff.Photometric.MinIsBlack,'Compression',Tiff.Compression.None);
+for k=1:size(movie,3)
+    tif.setTag(tags);
+    tif.write(movie(:,:,k));
+    if k<size(movie,3), tif.writeDirectory(); end
+end
+tif.close();
+clear movie
+copyfile(fullfile(root,'data','Suite2p','*.npy'),tmp);
+cd(tmp);
 cmd=sprintf('"%s" -u -m suite2p --ops settings.npy --db input.npy --save_path0 "%s" --fast_disk "%s"',python,out,out);
 status=system([prefix cmd]);
 fallFile=fullfile(out,'suite2p','plane0','Fall.mat');
